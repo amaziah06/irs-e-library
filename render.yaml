@@ -1,0 +1,19 @@
+databases:
+  - name: ir-elibrary-db
+    plan: free
+services:
+  - type: web
+    name: ir-elibrary
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: ir-elibrary-db
+          property: connectionString
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
